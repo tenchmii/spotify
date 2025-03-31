@@ -1,3 +1,8 @@
+DROP DATABASE IF EXISTS spotify;
+CREATE DATABASE spotify;
+USE spotify;
+
+
 -- phpMyAdmin SQL Dump
 -- version 4.1.14
 -- http://www.phpmyadmin.net
@@ -38,6 +43,15 @@ CREATE TABLE IF NOT EXISTS `albums` (
   PRIMARY KEY (`id`),
   KEY `albums_artist_id` (`artist_id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 AUTO_INCREMENT=1626 ;
+
+CREATE TABLE IF NOT EXISTS `user` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `username` text NOT NULL,
+  `email` text NOT NULL,
+  `password` text NOT NULL,
+  PRIMARY KEY (`id`)
+
+); 
 
 --
 -- Contenu de la table `albums`
