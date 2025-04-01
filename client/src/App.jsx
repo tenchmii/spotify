@@ -10,7 +10,6 @@ const App = () => {
         <Routes>
           <Route path="/" element={<Register />} />
           <Route path="/login" element={<Login />} /> 
-
         </Routes>
     </Router>
   );
