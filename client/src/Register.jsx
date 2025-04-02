@@ -1,13 +1,13 @@
-import {Link} from 'react-router-dom';
-import Axios from 'axios'; 
+import {Link, useNavigate} from 'react-router-dom';
+import Axios from 'axios'
 import { useState } from 'react';
-
-
 
 function App(){
    const [usernameReg, setUsernameReg] = useState("");
    const [emailReg, setEmailReg] = useState("");
    const [passwordReg, setPasswordReg] = useState("");
+   const navigate = useNavigate(); 
+
 
  
    const Register = (e) => {
@@ -18,7 +18,10 @@ function App(){
         password: passwordReg,
       }).then((response) => {
         console.log(response);
-        alert(`Registered! User ID: ${response.data.id}`);
+        alert(`Registered! Welcome,  ${response.data.username}!`);
+        console.log("before navigate");
+        navigate("/login");
+        console.log("after navigate");
       }).catch((error) => {
         console.error("Registration error:", error);
         alert("Registration failed!");
