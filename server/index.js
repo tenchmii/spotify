@@ -27,11 +27,40 @@ app.post('/register', (req, res) => {
                 console.log(err);
                 res.status(500).send({ message: "Registration failed" });
             } else {
-                res.status(200).send({ message: "User registered successfully" });
+                res.status(200).send({ message: "User registered successfully", username: username });
             }
         }
     );
 });
+
+app.post("/login", (req, res) => {
+    const email = req.body.email;
+    const password = req.body.password;
+
+    db.query(
+        "SELECT * FROM user WHERE email = ?",
+        [email],
+        (err, results) => {
+            if (err) {
+                console.error("Database error:", err);
+                return res.status(500).send({ message: "Database error" });
+            }
+
+            if (results.length > 0) {
+                const user = results[0];
+
+                if (password === user.password) {  
+                    res.status(200).send({ message: "Login successful" }); 
+                } else {
+                    res.status(400).send({ message: "Incorrect password" });
+                }
+            } else {
+                res.status(500).send({ message: "User not found" });
+            }
+        }
+    );
+});
+
 
 app.listen(3001, () => {
     console.log("running server");
