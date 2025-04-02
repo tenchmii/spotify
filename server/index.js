@@ -20,8 +20,8 @@ app.post('/register', (req, res) => {
     const password = req.body.password;
 
     db.query(
-        "INSERT INTO user (username, email, password) VALUES (?,?,?)", 
-        [username, email, password], 
+        "INSERT INTO user (username, email, password) VALUES (?,?,?)",
+        [username, email, password],
         (err, result) => {
             if (err) {
                 console.log(err);
@@ -49,8 +49,8 @@ app.post("/login", (req, res) => {
             if (results.length > 0) {
                 const user = results[0];
 
-                if (password === user.password) {  
-                    res.status(200).send({ message: "Login successful" }); 
+                if (password === user.password) {
+                    res.status(200).send({ message: "Login successful" });
                 } else {
                     res.status(400).send({ message: "Incorrect password" });
                 }
@@ -61,6 +61,9 @@ app.post("/login", (req, res) => {
     );
 });
 
+app.get("/", (req, res) => {
+    res.send("Hello World");
+})
 
 app.listen(3001, () => {
     console.log("running server");

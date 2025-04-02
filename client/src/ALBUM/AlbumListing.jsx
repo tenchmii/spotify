@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 
 function AlbumListing() {
    const [data, setData] = useState([]);
+   const [currentPage, setCurrentPage] = useState(1);
+   const [itemsPerPage, setItemsPerPage] = useState(90);
 
    useEffect(() => {
       fetch('http://localhost:8000/albums')
@@ -9,19 +11,48 @@ function AlbumListing() {
          .then(data => setData(data));
    }, []);
 
+   const lastItemIndex = currentPage * itemsPerPage;
+   const firstItemIndex = lastItemIndex - itemsPerPage;
+   const thisPageItems = data.slice(firstItemIndex, lastItemIndex);
+
+   const pageNumbers = [];
+   if (data.length > 0) {
+      for (let i = 1; i <= Math.ceil(data.length / itemsPerPage); i++) {
+         pageNumbers.push(i);
+      }
+   }
+
+
    return (
-      <div className='grid grid-cols-6 text-2xl space-x-4 space-y-4 ml-10'>
-         {data.map(item => (
-            <div key={item.id} className='flex flex-col rounded-lg text-white hover:bg-gray-700 text-center items-center p-3'>
-               <img src={item.cover} alt="logo" className='w-[250px] rounded-lg' />
-               <h2>{item.name}</h2>
+      <>
+         <div className='flex flex-col'>
+            <div className='grid grid-cols-6 text-2xl space-x-4 space-y-4 ml-10'>
+               {thisPageItems.map((album, index) => {
+                  return (
+                     <div key={index} className='flex flex-col rounded-lg text-white hover:bg-gray-700 text-center items-center p-3'>
+                        <img src={album.cover} alt={album.name} className='w-[250px] rounded-lg' />
+                        <h2>{album.name}</h2>
+                     </div>
+                  );
+               })}
             </div>
-         ))}
-      </div>
-
-
-
+            <nav className="mt-4 flex justify-center">
+               <ul className="flex space-x-2">
+                  {pageNumbers.map((pageNumber, index) => (
+                     <li key={index}>
+                        <button
+                           onClick={() => setCurrentPage(pageNumber)}
+                           className={`px-4 py-2 rounded-md ${currentPage === pageNumber ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}`}
+                        >
+                           {pageNumber}
+                        </button>
+                     </li>
+                  ))}
+               </ul>
+            </nav>
+         </div>
+      </>
    );
 }
 
-export default AlbumListing; 
+export default AlbumListing;
