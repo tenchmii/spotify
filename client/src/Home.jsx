@@ -6,7 +6,10 @@ function Home() {
    useEffect(() => {
       fetch('http://localhost:8000/albums')
          .then(response => response.json())
-         .then(data => setData(data));
+         .then(data => {
+         const randomData = data.sort(() => Math.random() - 0.5);
+         setData(randomData.slice(0, 24));
+         });   
    }, []);
 
    return (
