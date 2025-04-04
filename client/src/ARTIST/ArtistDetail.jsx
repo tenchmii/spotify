@@ -1,38 +1,35 @@
-import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router";
 
-const ArtistDetail = () => {
-  const [data, setData] = useState({});
-  const location = useLocation();
-  const { id } = location.state; 
-  console.log(id)
+export default function ArtistDetail() {
+  const [artist, setArtist] = useState([]);
+  const { id } = useParams();
+
   useEffect(() => {
     const fetchArtist = async () => {
       try {
         const response = await fetch(`http://localhost:8000/artists/${id}`);
-        const artistData = await response.json();
-        setData(artistData);
-      } catch (error) {
-        console.error("Error fetching artist:", error);      }
+        const data = await response.json();
+        setArtist(data);
+      } catch (err) {
+        console.error(err);
+      } 
     };
 
     fetchArtist();
-  }, [id]); 
+  }, [id]);
 
   return (
-    <div className="flex flex-col text-white ">
       <div className="flex flex-col">
-        <img src={data.photo} alt={data.name} className="w-[500px] h-[500px] rounded-full"/>
-        <div>
-          <h1>{data.name}</h1>
-          <p>{data.bio}</p>
+        <div className="flex flex-col rounded-lg text-white text-center items-center p-3">
+        <h3 className="text-4xl font-bold">{artist.name}</h3>
+          <img
+            src={artist.photo}
+            alt={artist.name}
+            className="w-[500px] h-[400px] rounded-lg object-cover"
+          />
+          <p className="">{artist.bio}</p>
         </div>
       </div>
-    </div>
-
   );
-};
-
-export default ArtistDetail;
-
-  
+}

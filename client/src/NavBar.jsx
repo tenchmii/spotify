@@ -21,13 +21,13 @@ const Navbar = () => {
             </button>
          </Link>
 
-         <Link to="/albumlisting">
+         <Link to="/albums">
             <button className="bg-gray-800 text-xl font-bold rounded-4xl p-4 cursor-pointer">
                <span>Albums</span>
             </button>
          </Link>
 
-         <Link to="/artistlisting">
+         <Link to="/artist">
             <button className="bg-gray-800 rounded-4xl font-bold text-xl p-4 cursor-pointer">
                <span>Artists</span>
             </button>
