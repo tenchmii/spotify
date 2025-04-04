@@ -15,7 +15,7 @@ const Navbar = () => {
             </button>
          </Link>
 
-         <Link to="/genrelisting">
+         <Link to="/genre">
             <button className="bg-gray-800 rounded-4xl font-bold text-xl p-4 cursor-pointer">
                <span>Genres</span>
             </button>
