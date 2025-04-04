@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';  
 
 function AlbumListing() {
   const [data, setData] = useState([]);
@@ -7,8 +7,9 @@ function AlbumListing() {
   const [itemsPerPage, setItemsPerPage] = useState(90);
   const targetRef = useRef(null);
 
+
   useEffect(() => {
-    fetch('http://localhost:8000/albums')
+    fetch('http://localhost:8000/albums') 
       .then(response => response.json())
       .then(data => setData(data));
   }, []);
@@ -30,22 +31,19 @@ function AlbumListing() {
   };
 
   return (
-    <>
-      <div className='flex flex-col'>
-        <div ref={targetRef}></div>
-        <div className='grid grid-cols-6 text-2xl space-x-4 space-y-4 ml-10'>
-          {thisPageItems.map((album) => {
-            return (
-            <Link to='/albumdetail' state={{ id: album.id }} >
-               <div className='flex flex-col rounded-lg text-white hover:bg-gray-700 text-center items-center p-3'>
-                  <img src={album.cover} alt={album.name} className='w-[300px] rounded-lg' />
-                  <h2>{album.name}</h2>
-               </div>
-            </Link>
-            );
-          })}
-        </div>
-        <nav className='mt-4 flex justify-center'>
+    <div className='flex flex-col'>
+      <div ref={targetRef}></div>
+      <div className='grid grid-cols-6 text-2xl space-x-4 space-y-4'>
+        {thisPageItems.map(item => (
+          <Link to={`/albums/${item.id}`} key={item.id}>  
+            <div className='flex flex-col rounded-lg text-white hover:bg-gray-700 text-center items-center cursor-pointer p-3'>
+              <img src={item.cover} alt="logo" className='w-[250px] rounded-lg' />
+              <h2>{item.name}</h2>
+            </div>
+          </Link>
+        ))}
+      </div>
+      <nav className='mt-4 flex justify-center'>
           <ul className='flex space-x-2'>
             {pageNumbers.map((pageNumber, index) => (
               <li key={index}>
@@ -63,8 +61,8 @@ function AlbumListing() {
             ))}
           </ul>
         </nav>
-      </div>
-    </>
+
+    </div>
   );
 }
 

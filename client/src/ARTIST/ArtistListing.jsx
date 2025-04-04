@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom'; // Correct import
+import { Link } from 'react-router-dom'; 
 
 function ArtistListing() {
   const [data, setData] = useState([]);
@@ -7,8 +7,9 @@ function ArtistListing() {
   const [itemsPerPage, setItemsPerPage] = useState(90);
   const targetRef = useRef(null);
 
+
   useEffect(() => {
-    fetch('http://localhost:8000/artists')
+    fetch('http://localhost:8000/artists') 
       .then(response => response.json())
       .then(data => setData(data));
   }, []);
@@ -30,22 +31,19 @@ function ArtistListing() {
   };
 
   return (
-    <>
-      <div className='flex flex-col'>
-        <div ref={targetRef}></div>
-        <div className='grid grid-cols-6 text-2xl space-x-4 space-y-4 ml-10'>
-          {thisPageItems.map((artist, index) => { 
-            return (
-              <Link to='/artistdetail' state={{ id: artist.id }} key={artist.id}> {/* Use artist.id as key */}
-                <div key={index} className='flex flex-col rounded-lg text-white hover:bg-gray-700 text-center items-center p-3'>
-                  <img src={artist.photo} alt={artist.name} className='w-[250px] h-[190px] rounded-full' />
-                  <h2>{artist.name}</h2>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-        <nav className='mt-4 flex justify-center'>
+    <div className='flex flex-col'>
+      <div ref={targetRef}></div>
+      <div className='grid grid-cols-7 text-2xl space-x-4 space-y-4'>
+        {thisPageItems.map(item => (
+          <Link to={`/artist/${item.id}`} key={item.id}>  
+            <div className='flex flex-col rounded-lg text-white hover:bg-gray-700 text-center items-center cursor-pointer p-3'>
+              <img src={item.photo} alt="logo" className='w-[300px] h-[170px] rounded-full object-cover' />
+              <h2>{item.name}</h2>
+            </div>
+          </Link>
+        ))}
+      </div>
+      <nav className='mt-4 flex justify-center'>
           <ul className='flex space-x-2'>
             {pageNumbers.map((pageNumber, index) => (
               <li key={index}>
@@ -63,8 +61,8 @@ function ArtistListing() {
             ))}
           </ul>
         </nav>
-      </div>
-    </>
+
+    </div>
   );
 }
 
