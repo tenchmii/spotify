@@ -37,12 +37,11 @@ const App = () => {
           <Route path="/home" element={<Home />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/profile" element={<Profile />} />
-          <Route path="/genredetail" element={<GenreDetail />} />
-          <Route path="/albumdetail" element={<AlbumDetail/>} />
+          <Route path="/genre" element={<GenreListing />} />
+          <Route path="/genre/:id" element={<GenreDetail />} />
+          <Route path="/albumdetail" element={<AlbumDetail />} />
           <Route path="/albumlisting" element={<AlbumListing />} />
           <Route path="/artistlisting" element={<ArtistListing />} />
-          <Route path="/genrelisting" element={<GenreListing />} />
-          <Route path="/artistdetail" element={<ArtistDetail />} />
         </Routes>
       </Layout>
     </Router>
