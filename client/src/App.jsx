@@ -20,7 +20,7 @@ const Layout = ({ children }) => {
   return (
     <div className='bg-black w-full h-full'>
       {!hideNavbar && <Navbar />}
-      <div className='bg-zinc-900 h-full rounded-xl flex justify-center items-center p-4'>
+      <div className='bg-zinc-900 h-full rounded-xl p-4'>
         {children}
       </div>
     </div>

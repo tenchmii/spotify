@@ -20,6 +20,7 @@ export default function GenreDetails() {
 
   return (
     <div className="flex flex-col">
+      <h1 className="text-white">{genre.name}</h1>
         <div className='grid grid-cols-6 text-2xl space-x-4 space-y-4 ml-10'>
       {genre.albums.map((genreAlbumId) => {
         const album = albums.find((album) => album.id === genreAlbumId);
