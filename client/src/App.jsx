@@ -20,7 +20,7 @@ const Layout = ({ children }) => {
   return (
     <div className='bg-black w-full h-full'>
       {!hideNavbar && <Navbar />}
-      <div className='bg-zinc-900 h-full p-5 rounded-xl flex justify-center items-center'>
+      <div className='bg-zinc-900 h-full rounded-xl p-4'>
         {children}
       </div>
     </div>
@@ -39,11 +39,10 @@ const App = () => {
           <Route path="/profile" element={<Profile />} />
           <Route path="/genre" element={<GenreListing />} />
           <Route path="/genre/:id" element={<GenreDetail />} />
-          <Route path="/albumdetail" element={<AlbumDetail />} />
-          <Route path="/albumlisting" element={<AlbumListing />} />
-          <Route path="/artistlisting" element={<ArtistListing />} />
-          <Route path="/artistdetail" element={<ArtistDetail />} />
-
+          <Route path={`albums/:id`} element={<AlbumDetail />} />
+          <Route path="/albums" element={<AlbumListing />} />
+          <Route path="/artist" element={<ArtistListing />} />
+          <Route path={`artist/:id`} element={<ArtistDetail />}></Route>
         </Routes>
       </Layout>
     </Router>
