@@ -50,7 +50,11 @@ app.post("/login", (req, res) => {
                 const user = results[0];
 
                 if (password === user.password) {
-                    res.status(200).send({ message: "Login successful" });
+                    res.status(200).send({ message: "Login successful", user: {
+                        id: user.id,
+                        username: user.username,
+                        email: user.email
+                    } });
                 } else {
                     res.status(400).send({ message: "Incorrect password" });
                 }
@@ -61,9 +65,8 @@ app.post("/login", (req, res) => {
     );
 });
 
-app.get("/", (req, res) => {
-    res.send("Hello World");
-})
+
+
 
 app.listen(3001, () => {
     console.log("running server");
