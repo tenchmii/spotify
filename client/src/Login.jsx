@@ -12,12 +12,14 @@ function app() {
       Axios.post("http://localhost:3001/login", { email, password })
          .then((response) => {
             console.log(response);
-            if (response.data) {
+            if (response.data && response.data.user) {
+               localStorage.setItem("user", JSON.stringify(response.data.user));
                alert("Login successful!");
                navigate("/home");
             } else {
                alert(response.data.message);
             }
+            
          })
          .catch((error) => {
             console.error("Login error:", error);
