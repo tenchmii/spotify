@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 const Profile = () => {
   const [user, setUser] = useState(null);
-  const navigate = useNavigate(); // for navigation
+  const navigate = useNavigate(); 
 
   useEffect(() => {
     const userStorage = localStorage.getItem("user");
@@ -11,6 +11,12 @@ const Profile = () => {
       setUser(JSON.parse(userStorage));
     }
   }, []);
+
+  const Logout = () => {
+   localStorage.removeItem("user"); 
+   navigate("/login");
+ };
+
 
   
 
@@ -30,6 +36,7 @@ const Profile = () => {
         </h1>
       </div>
       <p className="text-xl mb-4">Email: {user.email}</p>   
+      <button onClick={Logout} className='bg-red-500 rounded-full p-2 font-bold hover:bg-red-700 cursor-pointer'>Log out</button>
     </div>
   );
 };
